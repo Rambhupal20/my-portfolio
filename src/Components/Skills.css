@@ -1,0 +1,113 @@
+.skills-section {
+  padding: 80px 10%;
+  text-align: center;
+  
+  /* MATCHING THE HERO BACKGROUND */
+  background: linear-gradient(-45deg, #1e1e1e, #1a2a38, #0a3d4a, #1e1e1e);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite; /* Uses the same keyframes as Hero */
+  
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.skills-heading {
+  color: #ffffff;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  margin-bottom: 50px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(5, 183, 218, 0.5);
+
+  /* Animation */
+  overflow: hidden;
+  white-space: nowrap;
+  margin-left: auto;
+  margin-right: auto;
+  border-right: 3px solid #05b7da; /* The "cursor" line */
+  width: fit-content;
+  animation: 
+    typing 2s steps(30, end),
+    blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 42% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #05b7da }
+}
+
+.skills-grid {
+  display: grid;
+  /* Improved responsive grid */
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.03); /* Very subtle glass */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 25px 15px;
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skill-icon {
+  font-size: 3.5rem; /* Made icons slightly larger */
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
+  transition: transform 0.3s ease;
+}
+
+.skill-name {
+  color: #ffffff; /* Forced Bright White */
+  font-weight: 600;
+  font-size: 1.1rem; /* Increased size */
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  /* This ensures it stands out against the dark blue */
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8); 
+}
+
+/* Hover Effects */
+.skill-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--hover-color);
+  /* Glow matches the specific skill color */
+  box-shadow: 0 15px 30px -10px var(--hover-color);
+}
+
+.skill-card:hover .skill-name {
+  color: var(--hover-color); /* Name changes to skill color on hover */
+  text-shadow: 0 0 10px var(--hover-color);
+}
+
+/* Animation for the background (if not already in your index.css) */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile for better spacing */
+    gap: 20px;
+  }
+}

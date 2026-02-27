@@ -1,0 +1,169 @@
+.projects-section {
+  padding: 100px 10%;
+  text-align: center;
+  /* MATCHING THE THEME BACKGROUND */
+  background: linear-gradient(-45deg, #1e1e1e, #1a2a38, #0a3d4a, #1e1e1e);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+.projects-heading {
+  color: #ffffff;
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+  
+  /* Initial state for the reveal */
+  clip-path: inset(0 100% 0 0);
+  animation: cyberReveal 0.9s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+/* The expanding underline */
+.projects-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 0;
+  height: 4px;
+  background: #05b7da;
+  box-shadow: 0 0 15px #05b7da, 0 0 30px #05b7da;
+  transform: translateX(-50%);
+  animation: lineExpand 0.8s 0.9s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+/* 1. Reveal Animation: Unmasks the text from left to right */
+@keyframes cyberReveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* 2. Underline Animation: Shoots out from the center after text reveals */
+@keyframes lineExpand {
+  to {
+    width: 100%;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* THE GLASS PROJECT CARD */
+.project-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: #05b7da;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.project-content {
+  padding: 30px;
+}
+
+.project-title {
+  color: #05b7da;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.project-description {
+  color: #cccccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* TECH BADGES */
+.project-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.tech-badge {
+  background: rgba(5, 183, 218, 0.1);
+  color: #05b7da;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(5, 183, 218, 0.3);
+}
+
+/* PROJECT BUTTONS */
+.project-links {
+  display: flex;
+  gap: 15px;
+}
+
+.proj-btn {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.proj-btn.github {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.proj-btn.github:hover {
+  background: #ffffff;
+  color: #1e1e1e;
+}
+
+.proj-btn.demo {
+  background: #05b7da;
+  color: #ffffff;
+  border: 1px solid #05b7da;
+}
+
+.proj-btn.demo:hover {
+  background: transparent;
+  color: #05b7da;
+}
+
+/* Shared Background Animation */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
