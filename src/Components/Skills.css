@@ -1,42 +1,41 @@
+/* 1. SECTION WRAPPER */
 .skills-section {
-  padding: 80px 10%;
+  padding: clamp(60px, 10vh, 100px) 5%; /* Fluid padding */
   text-align: center;
-  
-  /* MATCHING THE HERO BACKGROUND */
   background: linear-gradient(-45deg, #1e1e1e, #1a2a38, #0a3d4a, #1e1e1e);
   background-size: 400% 400%;
-  animation: gradientBG 15s ease infinite; /* Uses the same keyframes as Hero */
-  
-  min-height: 50vh;
+  animation: gradientBG 15s ease infinite;
+  min-height: 60vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow: hidden;
 }
 
+/* 2. RESPONSIVE TYPING HEADING */
 .skills-heading {
   color: #ffffff;
-  font-size: clamp(2rem, 5vw, 2.5rem);
-  margin-bottom: 50px;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  margin: 0 auto 50px auto;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 2px;
   text-shadow: 0 0 15px rgba(5, 183, 218, 0.5);
 
-  /* Animation */
+  /* Animation Fix: Use max-content so it works on all screens */
   overflow: hidden;
   white-space: nowrap;
-  margin-left: auto;
-  margin-right: auto;
-  border-right: 3px solid #05b7da; /* The "cursor" line */
-  width: fit-content;
+  border-right: 3px solid #05b7da;
+  width: 0; 
   animation: 
-    typing 2s steps(30, end),
+    typing 2s steps(30, end) forwards,
     blink-caret 0.75s step-end infinite;
 }
 
+/* Updated Typing: Animates to full text width regardless of screen size */
 @keyframes typing {
   from { width: 0 }
-  to { width: 42% }
+  to { width: 100%; max-width: max-content; }
 }
 
 @keyframes blink-caret {
@@ -44,70 +43,87 @@
   50% { border-color: #05b7da }
 }
 
+/* 3. IMPROVED RESPONSIVE GRID */
 .skills-grid {
   display: grid;
-  /* Improved responsive grid */
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 30px;
-  max-width: 1200px;
+  /* minmax(120px) allows icons to shrink slightly more on very small phones */
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: clamp(15px, 3vw, 30px);
+  max-width: 1100px;
   margin: 0 auto;
   width: 100%;
 }
 
+/* 4. SKILL CARD */
 .skill-card {
-  background: rgba(255, 255, 255, 0.03); /* Very subtle glass */
+  background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 25px 15px;
+  padding: clamp(15px, 3vw, 25px);
   border-radius: 20px;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
 .skill-icon {
-  font-size: 3.5rem; /* Made icons slightly larger */
+  font-size: clamp(2.5rem, 4vw, 3.5rem); /* Responsive icon size */
   margin-bottom: 15px;
   filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
-  transition: transform 0.3s ease;
 }
 
 .skill-name {
-  color: #ffffff; /* Forced Bright White */
+  color: #ffffff;
   font-weight: 600;
-  font-size: 1.1rem; /* Increased size */
+  font-size: clamp(0.8rem, 2vw, 1rem); /* Responsive text size */
   letter-spacing: 1px;
   text-transform: uppercase;
-  /* This ensures it stands out against the dark blue */
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8); 
+  text-align: center;
 }
 
 /* Hover Effects */
 .skill-card:hover {
-  transform: translateY(-12px) scale(1.02);
+  transform: translateY(-10px) scale(1.05);
   background: rgba(255, 255, 255, 0.08);
-  border-color: var(--hover-color);
-  /* Glow matches the specific skill color */
-  box-shadow: 0 15px 30px -10px var(--hover-color);
+  border-color: var(--hover-color, #05b7da);
+  box-shadow: 0 15px 30px -10px var(--hover-color, rgba(5, 183, 218, 0.5));
 }
 
-.skill-card:hover .skill-name {
-  color: var(--hover-color); /* Name changes to skill color on hover */
-  text-shadow: 0 0 10px var(--hover-color);
+/* 5. BREAKPOINTS */
+
+/* Tablet and Large Mobile */
+@media (max-width: 768px) {
+  .skills-grid {
+    /* 3 columns for tablets is often cleaner than auto-fit */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px;
+  }
 }
 
-/* Animation for the background (if not already in your index.css) */
+/* Small Mobile Phones */
+@media (max-width: 480px) {
+  .skills-section {
+    padding: 50px 15px;
+  }
+
+  .skills-grid {
+    /* 2 columns for small phones to keep icons readable */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .skill-card {
+    padding: 15px 10px;
+  }
+}
+
+/* 6. SHARED ANIMATIONS */
 @keyframes gradientBG {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
-}
-
-@media (max-width: 768px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile for better spacing */
-    gap: 20px;
-  }
 }

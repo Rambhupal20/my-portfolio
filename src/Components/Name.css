@@ -12,19 +12,23 @@
   align-items: center;
   min-height: 100vh; 
   text-align: center;
-  padding: 20px;
+  /* Use a percentage for side padding to prevent text hitting edges */
+  padding: 0 5%; 
   background: linear-gradient(-45deg, #1e1e1e, #1a2a38, #0a3d4a, #1e1e1e);
   background-size: 400% 400%;
   animation: gradientBG 15s ease infinite;
   overflow: hidden;
+  position: relative;
 }
 
-/* 3. Common Animation Styles */
+/* 2. Common Animation Styles */
 .name-title, .role-subtitle {
   text-transform: uppercase;
   position: relative;
   display: block;
-  width: max-content; /* Ensures the gradient background fits the text perfectly */
+  /* CHANGED: Use max-width instead of fixed width to prevent mobile overflow */
+  max-width: 100%;
+  width: fit-content;
   margin-left: auto;
   margin-right: auto;
   
@@ -40,7 +44,6 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   
-  /* Apply both animations */
   animation: 
     splitReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards,
     shimmerEffect 3s linear infinite;
@@ -48,36 +51,38 @@
 
 .name-title {
   font-weight: 800;
-  font-size: clamp(2.5rem, 8vw, 5.5rem);
-  letter-spacing: 2px;
+  /* Fluid font sizing that handles ultra-wide and mobile SE */
+  font-size: clamp(2rem, 10vw, 5.5rem);
+  letter-spacing: clamp(1px, 1vw, 4px);
   line-height: 1.1;
   margin-bottom: 5px;
+  word-wrap: break-word; /* Prevents long names from breaking layout */
 }
 
 .role-subtitle {
-  font-size: clamp(0.9rem, 3vw, 1.4rem);
+  font-size: clamp(0.75rem, 3vw, 1.4rem);
   font-weight: 500;
-  letter-spacing: 6px;
+  letter-spacing: clamp(2px, 1.2vw, 6px); /* Reduced for mobile readability */
   margin-top: 10px;
-  
-  /* FIXED ERROR: First value is for splitReveal, Second is for shimmerEffect */
   animation-delay: 0.5s, 0.5s; 
 }
 
 /* --- KEYFRAMES --- */
 
-/* [Image of CSS clip-path inset property values for masking] */
+/*  */
 
 @keyframes splitReveal {
   0% {
     opacity: 0;
-    letter-spacing: 25px;
+    /* Reduced start spacing for mobile stability */
+    letter-spacing: 15px; 
     clip-path: inset(0 50% 0 50%); 
     filter: blur(10px);
   }
   100% {
     opacity: 1;
-    letter-spacing: 4px;
+    /* Matches the clamp() max value for desktop */
+    letter-spacing: inherit; 
     clip-path: inset(0 0% 0 0%); 
     filter: blur(0);
   }
@@ -86,4 +91,32 @@
 @keyframes shimmerEffect {
   0% { background-position: 0% center; }
   100% { background-position: 200% center; }
+}
+
+/* 3. RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 768px) {
+  .hero-container {
+    padding: 0 10%; /* More breathing room on tablets */
+  }
+  
+  .name-title {
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .name-title {
+    /* Ensures the reveal animation doesn't push text off-screen */
+    animation: 
+      simpleFadeIn 1.5s ease forwards,
+      shimmerEffect 3s linear infinite;
+  }
+  
+  /* Simplified reveal for very small screens to prevent jitter */
+  @keyframes simpleFadeIn {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
 }

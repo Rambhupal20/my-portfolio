@@ -1,4 +1,4 @@
-/* 1. Global Reset (Same as your project) */
+/* 1. Global Reset (Kept from original) */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,16 +6,14 @@
   font-family: 'Poppins', sans-serif;
 }
 
-/* 2. Navigation Container - MATCHED TO COMPONENTS */
+/* 2. Navigation Container */
 .bg-container {
-  /* Use the exact same gradient stops as your Hero/Skills sections 
-     but with low opacity (rgba) for that glass effect */
   background: linear-gradient(
     -45deg, 
-    rgba(30, 30, 30, 0.9), 
-    rgba(26, 42, 56, 0.9), 
-    rgba(10, 61, 74, 0.9), 
-    rgba(30, 30, 30, 0.9)
+    rgba(30, 30, 30, 0.95), 
+    rgba(26, 42, 56, 0.95), 
+    rgba(10, 61, 74, 0.95), 
+    rgba(30, 30, 30, 0.95)
   );
   background-size: 400% 400%;
   animation: 
@@ -32,46 +30,41 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 10%;
+  padding: 0 5%; /* Reduced from 10% for better small-screen space */
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* 3. Logo Style - Matching #05b7da */
+/* 3. Logo Style */
 .head {
   color: #05b7da;
-  font-size: 28px;
+  font-size: clamp(20px, 4vw, 28px); /* Fluid size */
   font-weight: 800;
   cursor: pointer;
   letter-spacing: 2px;
   text-transform: uppercase;
   transition: all 0.3s ease;
   text-shadow: 0 0 10px rgba(5, 183, 218, 0.3);
-}
-
-.head:hover {
-  text-shadow: 0 0 20px rgba(5, 183, 218, 0.6);
-  transform: scale(1.05);
+  white-space: nowrap; /* Prevents logo from wrapping */
 }
 
 /* 4. List Items & Links */
 .list-items {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: clamp(15px, 3vw, 35px); /* Fluid gap between links */
   list-style-type: none;
 }
 
 .list-items li a {
   color: #ffffff;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14px; /* Slightly smaller for better fit */
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 1px;
   transition: all 0.3s ease;
 }
 
-/* Underline Animation - Matching #05b7da */
 .list-items li {
   position: relative;
   opacity: 0;
@@ -90,34 +83,79 @@
   transition: width 0.3s ease;
 }
 
-.list-items li:hover a {
-  color: #05b7da;
-}
+.list-items li:hover a { color: #05b7da; }
+.list-items li:hover::after { width: 100%; }
 
-.list-items li:hover::after {
-  width: 100%;
-}
-
-/* 5. Resume Button Styling */
+/* 5. Resume Button */
 .resume-btn {
   background-color: #05b7da;
   color: #ffffff !important;
-  padding: 10px 22px;
+  padding: 10px 20px;
   border-radius: 8px;
   font-weight: 700;
+  font-size: 14px;
   text-decoration: none;
   border: 1.5px solid #05b7da;
   transition: all 0.4s ease;
+  white-space: nowrap;
 }
 
-.resume-btn:hover {
-  background-color: transparent !important;
-  color: #05b7da !important;
-  box-shadow: 0 0 20px rgba(5, 183, 218, 0.4);
-  transform: translateY(-2px);
+/* 6. RESPONSIVE MEDIA QUERIES */
+
+/* For Tablets and smaller laptops */
+@media (max-width: 1024px) {
+  .bg-container {
+    padding: 0 3%;
+  }
+  .list-items {
+    gap: 20px;
+  }
 }
 
-/* 6. Animations (Shared with other components) */
+/* For Mobile Devices */
+@media (max-width: 768px) {
+  .bg-container {
+    padding: 15px 5%;
+    flex-wrap: wrap; /* Allows items to wrap if needed */
+  }
+
+  /* Note: Usually at this point you'd use a hamburger menu. 
+     If you want to keep them visible, we make them a scrollable row: */
+  .list-items {
+    order: 3; /* Move links below Logo and Resume button */
+    width: 100%;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 15px;
+    overflow-x: auto; /* Allow horizontal swipe if links are too many */
+    padding-bottom: 5px;
+  }
+
+  .list-items li a {
+    font-size: 12px;
+  }
+
+  .head {
+    font-size: 22px;
+  }
+
+  .resume-btn {
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 480px) {
+  .list-items {
+    gap: 10px;
+  }
+  
+  /* Hide specific items to save space if needed */
+  /* .list-items li:nth-child(4) { display: none; } */
+}
+
+/* 7. ANIMATIONS (Kept from original) */
 @keyframes gradientBG {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -134,7 +172,7 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* 7. Staggered Entrance */
+/* Entrance Delays */
 .list-items li:nth-child(1) { animation-delay: 0.1s; }
 .list-items li:nth-child(2) { animation-delay: 0.2s; }
 .list-items li:nth-child(3) { animation-delay: 0.3s; }

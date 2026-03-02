@@ -1,12 +1,12 @@
 /* 1. SECTION WRAPPER */
 .about-section {
-  padding: 100px 10%;
-  min-height: 95vh;
+  padding: 80px 5%; /* Reduced padding for better fit on medium screens */
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden; /* Prevents animation jitter */
   
-  /* MATCHING YOUR THEME BACKGROUND */
   background: linear-gradient(-45deg, #1e1e1e, #1a2a38, #0a3d4a, #1e1e1e);
   background-size: 400% 400%;
   animation: gradientBG 15s ease infinite;
@@ -18,17 +18,18 @@
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 60px 40px;
+  padding: clamp(30px, 5vw, 60px); /* Responsive padding */
   border-radius: 30px;
-  max-width: 1000wd;
+  max-width: 1100px; /* Fixed typo from 1000wd */
   width: 100%;
+  margin: 0 auto;
   animation: fadeInUp 1s ease-out forwards;
 }
 
 .about-heading {
   color: #05b7da;
-  font-size: 2.5rem;
-  margin-bottom: 40px;
+  font-size: clamp(1.8rem, 4vw, 2.8rem); /* Fluid typography */
+  margin-bottom: 30px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -38,8 +39,9 @@
 /* 3. CONTENT LAYOUT */
 .about-content {
   display: flex;
+  flex-direction: row; 
   align-items: center;
-  gap: 50px; /* Space between image and text */
+  gap: 40px;
 }
 
 /* 4. PHOTO STYLING */
@@ -47,12 +49,14 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  min-width: 250px; /* Prevents image from getting too squished */
 }
 
 .profile-photo {
-  width: 280px;
-  height: 280px;
-  border-radius: 20px; /* Rounded corners */
+  width: 100%;
+  max-width: 320px; /* Limits size on large screens */
+  aspect-ratio: 1 / 1; /* Keeps it square */
+  border-radius: 20px;
   object-fit: cover;
   border: 3px solid #05b7da;
   box-shadow: 0 10px 30px rgba(5, 183, 218, 0.3);
@@ -65,22 +69,63 @@
 
 /* 5. TEXT STYLING */
 .about-text {
-  flex: 1.5; /* Gives more space to text than image */
+  flex: 1.5;
 }
 
 .about-text p {
   color: #cccccc;
-  font-size: 1.1rem;
-  line-height: 1.8;
+  font-size: clamp(0.95rem, 1.1vw, 1.15rem); /* Fluid text size */
+  line-height: 1.7;
   margin-bottom: 20px;
 }
 
-.about-text strong {
-  color: #05b7da;
-  font-weight: 600;
+/* 6. RESPONSIVE BREAKPOINTS */
+
+/* Tablets & Small Laptops */
+@media (max-width: 1024px) {
+  .about-content {
+    gap: 30px;
+  }
 }
 
-/* 6. ANIMATIONS */
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 60px 20px;
+  }
+
+  .about-content {
+    flex-direction: column; /* Stacks image on top */
+    text-align: center;
+  }
+
+  .about-image-wrapper {
+    width: 100%;
+  }
+
+  .profile-photo {
+    width: 220px; /* Smaller for mobile */
+    margin-bottom: 10px;
+  }
+  
+  .about-text p {
+    text-align: justify; /* Optional: cleaner look on mobile */
+    hyphens: auto;
+  }
+}
+
+/* Very Small Screens (iPhone SE etc.) */
+@media (max-width: 400px) {
+  .about-container {
+    padding: 25px 15px;
+  }
+  
+  .about-heading {
+    font-size: 1.5rem;
+  }
+}
+
+/* 7. ANIMATIONS */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
@@ -90,18 +135,4 @@
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
-}
-
-/* 7. RESPONSIVE DESIGN (MOBILE) */
-@media (max-width: 768px) {
-  .about-content {
-    flex-direction: column; /* Stacks image on top of text */
-    text-align: center;
-  }
-
-  .profile-photo {
-    width: 200px;
-    height: 200px;
-    margin-bottom: 20px;
-  }
 }
